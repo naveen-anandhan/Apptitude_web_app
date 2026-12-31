@@ -3,11 +3,11 @@ import {
   getTest,
   getQuestions,
   saveResult
-} from "./firebase.js?v=3.0";
+} from "./firebase.js?v=3.1";
 
-import { APP_CONFIG } from "./config.js?v=3.0";
+import { APP_CONFIG } from "./config.js?v=3.1";
 
-import { getStudent } from "./common.js?v=3.0";
+import { getStudent } from "./common.js?v=3.1";
 
 
 const student = getStudent();
@@ -182,10 +182,18 @@ async function init() {
         (student.department === "MECH" || student.department.startsWith("MECH"))
       );
 
+    const isAws =
+      Boolean(
+        (student.department && student.department.toUpperCase().includes("AWS")) ||
+        (student.specialization && student.specialization.toUpperCase().includes("AWS"))
+      );
+
     const durationMinutes =
       isMech
         ? (Number(APP_CONFIG.MECH_DURATION_MINUTES) || 40)
-        : (Number(APP_CONFIG.DURATION_MINUTES) || Number(test.durationMinutes) || 30);
+        : isAws
+          ? (Number(APP_CONFIG.AWS_DURATION_MINUTES) || 40)
+          : (Number(APP_CONFIG.DURATION_MINUTES) || Number(test.durationMinutes) || 30);
 
 
     if (startedAt) {

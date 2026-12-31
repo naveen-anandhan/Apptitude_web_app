@@ -14,9 +14,9 @@ import {
   saveFullVisibilityConfig,
   DEFAULT_DEPARTMENTS,
   DEFAULT_SPECS
-} from "./firebase.js?v=3.0";
+} from "./firebase.js?v=3.1";
 
-import { APP_CONFIG } from "./config.js?v=3.0";
+import { APP_CONFIG } from "./config.js?v=3.1";
 import { formatDate, escapeHtml } from "./common.js";
 
 // --- DOM ELEMENTS ---

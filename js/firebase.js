@@ -266,7 +266,7 @@ export const DEFAULT_SPECS = {
   "DA/DS/BA": ["MySQL", "Python"],
   "SAP": ["SAP FICO", "SAP MM"],
   "Python Full Stack": ["Front End", "Back End", "Full Stack"],
-  "Java Full Stack": ["Front End", "Back End", "Full Stack"],
+  "Java Full Stack": ["Front End", "Back End", "Full Stack", "AWS"],
   "MECH": ["Creo", "CATIA", "AutoCAD"],
   "UI/UX / Digital Marketing": ["Digital Marketing", "UI/UX Design", "Product Design"],
   "Embedded": ["Embedded Systems"],

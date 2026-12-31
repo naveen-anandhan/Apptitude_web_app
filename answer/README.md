@@ -15,6 +15,7 @@ This directory contains the verified, official answer keys for all departments p
 | **Java Full Stack (Front End)** | 30 HTML, CSS & JavaScript Technical MCQs | [`answer_frontend_html_css_js.txt`](answer_frontend_html_css_js.txt) | 30 Questions (Basic, Intermediate & Advanced) |
 | **Java Full Stack (Back End)** | 20 General + 10 Java Technical | [`answer_java_full_stack.txt`](answer_java_full_stack.txt) | 30 Questions (Balanced A/B/C/D, 0 adjacent duplicates) |
 | **Java Full Stack (Full Stack)** | 20 General + 10 Java Technical | [`answer_java_full_stack.txt`](answer_java_full_stack.txt) | 30 Questions (Balanced A/B/C/D, 0 adjacent duplicates) |
+| **Java Full Stack (AWS)** | 100 AWS & DevOps Technical Mock Interview MCQs (40 min) | [`answer_java_full_stack_aws.txt`](answer_java_full_stack_aws.txt) | 100 Questions (Balanced 25 A/B/C/D, 0 adjacent duplicates) |
 | **HTML / CSS / JavaScript** | 30 HTML, CSS & JavaScript Technical MCQs | [`answer_frontend_html_css_js.txt`](answer_frontend_html_css_js.txt) | 30 Questions (Web Development Assessment) |
 | **DA/DS/BA (MySQL)** | 30 Dedicated MySQL Database Technical MCQs | [`answer_da_ds_ba_mysql.txt`](answer_da_ds_ba_mysql.txt) | 30 Questions (Queries, Aggregates, Joins, Keys & Schema) |
 | **DA/DS/BA (Python)** | 30 Dedicated Python Technical MCQs | [`answer_da_ds_ba_python.txt`](answer_da_ds_ba_python.txt) | 30 Questions (Basics, Loops, Functions, Collections & Exceptions) |

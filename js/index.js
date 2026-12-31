@@ -5,10 +5,10 @@ import {
   listenToSpecializationsConfig,
   DEFAULT_DEPARTMENTS,
   DEFAULT_SPECS
-} from "./firebase.js?v=3.0";
+} from "./firebase.js?v=3.1";
 
-import { APP_CONFIG } from "./config.js?v=3.0";
-import { saveStudent } from "./common.js?v=3.0";
+import { APP_CONFIG } from "./config.js?v=3.1";
+import { saveStudent } from "./common.js?v=3.1";
 
 // DOM Elements
 const form = document.getElementById("studentForm");
@@ -56,6 +56,7 @@ function getFriendlyLabel(dept, spec) {
     if (spec === "Front End") return "Front End (HTML / CSS / JavaScript)";
     if (spec === "Back End") return "Back End (Java Technical + Aptitude)";
     if (spec === "Full Stack") return "Full Stack (Java + Aptitude)";
+    if (spec === "AWS") return "AWS (AWS & DevOps Technical Mock Interview)";
   }
   if (dept === "General") {
     if (spec === "MECH") return "Mechanical Engineering (MECH)";

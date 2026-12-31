@@ -63,7 +63,7 @@ The aptitude test currently supports:
 1. General (Degree Streams: MECH, DA/DS/BA, SAP, Python Full Stack, Java Full Stack, Embedded, PLC / Automation, UI/UX / Digital Marketing, HTML / CSS / JavaScript, ECE / EEE, CSE / IT, Civil, Others)
 2. SAP (Specializations: SAP FICO, SAP MM)
 3. Python Full Stack (Specializations: Front End, Back End, Full Stack)
-4. Java Full Stack (Specializations: Front End, Back End, Full Stack)
+4. Java Full Stack (Specializations: Front End, Back End, Full Stack, AWS)
 5. DA/DS/BA (Specializations: MySQL, Python)
 6. Embedded
 7. MECH (Specializations: Creo, CATIA, AutoCAD)

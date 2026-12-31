@@ -1,0 +1,833 @@
+================================================================================
+PUMO APTITUDE ASSESSMENT - OFFICIAL ANSWER KEY
+DEPARTMENT: Java Full Stack - AWS (AWS & DevOps Technical Mock Interview)
+TOTAL QUESTIONS: 100 | DURATION: 40 MINUTES
+================================================================================
+
+SECTION 1 – AWS FUNDAMENTALS & GLOBAL INFRASTRUCTURE
+--------------------------------------------------------------------------------
+Q001. An application must remain available even if an entire AWS data centre location becomes unavailable. Which design provides the strongest protection against this type of failure?
+     A) Increase the size of one EC2 instance
+     B) Store application files only on an EC2 instance
+     C) Deploy all servers in one Availability Zone
+     D) Deploy across multiple Availability Zones in one Region
+     >> CORRECT ANSWER: D) Deploy across multiple Availability Zones in one Region
+     Explanation: Availability Zones are separate failure domains within a Region. Deploying across multiple AZs helps the application continue if one AZ has an outage. A larger single server does not remove the single point of failure.
+
+Q002. A company serves users in India, Europe and the US. It wants users to download static images from a location closer to them. Which AWS service is most suitable?
+     A) Amazon CloudFront
+     B) AWS CloudTrail
+     C) Amazon RDS
+     D) AWS Config
+     >> CORRECT ANSWER: A) Amazon CloudFront
+     Explanation: CloudFront is a Content Delivery Network (CDN). It caches content at edge locations closer to users, reducing latency and load on the origin server.
+
+Q003. A team wants to deploy resources in a geographically separate area for disaster recovery. Which AWS concept should it select?
+     A) Security group
+     B) Region
+     C) Subnet
+     D) Edge location
+     >> CORRECT ANSWER: B) Region
+     Explanation: A Region is a separate geographic area containing multiple Availability Zones. A second Region can support geographic disaster recovery.
+
+Q004. An organisation wants to estimate AWS costs before launching a planned architecture. Which tool should it use?
+     A) AWS CloudTrail
+     B) Amazon Inspector
+     C) AWS Pricing Calculator
+     D) AWS Systems Manager Session Manager
+     >> CORRECT ANSWER: C) AWS Pricing Calculator
+     Explanation: The AWS Pricing Calculator estimates expected costs based on selected services, configurations and usage assumptions. It is an estimate, not a guarantee of the final bill.
+
+Q005. A workload needs to continue running even if one virtual server fails. Which approach is best?
+     A) Keep a manual copy of the server password
+     B) Use multiple instances across Availability Zones behind a load balancer
+     C) Disable health checks
+     D) Use one EC2 instance with a larger disk
+     >> CORRECT ANSWER: B) Use multiple instances across Availability Zones behind a load balancer
+     Explanation: Multiple instances across AZs plus load balancing and health checks provide redundancy. A single instance remains a single point of failure.
+
+SECTION 2 – IAM, SECURITY & SHARED RESPONSIBILITY
+--------------------------------------------------------------------------------
+Q006. An EC2 application needs permission to read objects from one S3 bucket. What is the recommended way to provide credentials?
+     A) Hard-code an IAM user's access key in the application
+     B) Make the S3 bucket public
+     C) Attach an IAM role to the EC2 instance
+     D) Put the root user's access key in an environment variable
+     >> CORRECT ANSWER: C) Attach an IAM role to the EC2 instance
+     Explanation: An EC2 instance profile provides temporary role credentials to the application. This avoids long-lived access keys in source code and supports least privilege.
+
+Q007. A developer can view S3 buckets but must not delete objects. Which IAM approach best meets this requirement?
+     A) A least-privilege policy allowing required list/read actions only
+     B) Disable IAM
+     C) Root account access
+     D) AdministratorAccess
+     >> CORRECT ANSWER: A) A least-privilege policy allowing required list/read actions only
+     Explanation: IAM policies should grant only the actions and resources required. Avoid broad administrator permissions when read-only access is sufficient.
+
+Q008. Which statement best describes the AWS shared responsibility model?
+     A) Customers are responsible for physical security of AWS data centres
+     B) AWS secures the cloud infrastructure; customers secure what they run and configure in the cloud
+     C) Customers have no security responsibilities when using managed services
+     D) AWS is responsible for every customer application setting
+     >> CORRECT ANSWER: B) AWS secures the cloud infrastructure; customers secure what they run and configure in the cloud
+     Explanation: AWS manages security of the cloud, such as physical facilities and underlying infrastructure. Customers remain responsible for areas such as identities, data, configurations and workloads, with the exact split varying by service.
+
+Q009. A company suspects that an IAM access key was exposed publicly. What should it do first?
+     A) Ignore it if no error is visible
+     B) Make the key an administrator key
+     C) Delete CloudTrail logs
+     D) Deactivate or rotate the exposed key and investigate its use
+     >> CORRECT ANSWER: D) Deactivate or rotate the exposed key and investigate its use
+     Explanation: Exposed credentials should be disabled or rotated immediately. The team should review CloudTrail activity, identify affected resources and remediate any unauthorised actions.
+
+Q010. Which AWS service records account activity such as API calls made by users and services?
+     A) CloudTrail
+     B) CloudFront
+     C) EFS
+     D) Route 53
+     >> CORRECT ANSWER: A) CloudTrail
+     Explanation: CloudTrail records AWS API activity and helps with auditing, investigations and governance. CloudWatch focuses on metrics, logs and alarms.
+
+Q011. A company wants to detect software vulnerabilities and unintended network exposure in EC2 workloads. Which service is designed for vulnerability management?
+     A) Amazon Route 53
+     B) AWS Artifact
+     C) Amazon S3 Glacier
+     D) Amazon Inspector
+     >> CORRECT ANSWER: D) Amazon Inspector
+     Explanation: Amazon Inspector continuously assesses supported workloads for software vulnerabilities and unintended network exposure.
+
+Q012. A user has MFA enabled but an attacker obtains the user's password and MFA code through phishing. Which control still helps limit the damage?
+     A) Apply least privilege and monitor suspicious activity
+     B) Share one account across the team
+     C) Grant all users administrator permissions
+     D) Disable logging
+     >> CORRECT ANSWER: A) Apply least privilege and monitor suspicious activity
+     Explanation: MFA is important but does not eliminate every attack. Least privilege limits what a compromised identity can do, while monitoring helps detect suspicious behaviour.
+
+SECTION 3 – EC2, AMI, STORAGE & COMPUTE
+--------------------------------------------------------------------------------
+Q013. An EC2 instance is terminated, and its root EBS volume is configured with DeleteOnTermination=true. What normally happens to that root volume?
+     A) It becomes an EFS file system
+     B) It is deleted
+     C) It is copied to another AZ
+     D) It is automatically converted to S3
+     >> CORRECT ANSWER: B) It is deleted
+     Explanation: The DeleteOnTermination setting controls whether an attached EBS volume is deleted when the instance terminates. Check this setting before terminating important instances.
+
+Q014. A database server needs persistent block storage that can be attached to an EC2 instance. Which service is appropriate?
+     A) Amazon EBS
+     B) Amazon SQS
+     C) AWS WAF
+     D) Amazon CloudFront
+     >> CORRECT ANSWER: A) Amazon EBS
+     Explanation: EBS provides persistent block-level storage volumes for EC2. It is commonly used for boot volumes and application/database disks.
+
+Q015. Multiple Linux EC2 instances need to access the same shared file system concurrently. Which AWS service is a suitable choice?
+     A) Instance store
+     B) CloudTrail
+     C) Amazon EFS
+     D) EBS volume attached to one instance only
+     >> CORRECT ANSWER: C) Amazon EFS
+     Explanation: EFS is a managed elastic file system that can be mounted by multiple Linux instances. EBS is generally attached to one instance at a time unless a supported multi-attach configuration is used.
+
+Q016. An application requires temporary, very high-speed storage. The data can be recreated if the instance stops or terminates. Which storage is suitable?
+     A) EC2 instance store
+     B) EFS
+     C) S3 Glacier Deep Archive
+     D) AWS Backup vault
+     >> CORRECT ANSWER: A) EC2 instance store
+     Explanation: Instance store provides temporary storage physically associated with the host. Its lifecycle is tied to the instance and it should not hold the only copy of important data.
+
+Q017. A team wants to create ten EC2 instances with the same operating system and pre-installed application. What should it create and reuse?
+     A) IAM group
+     B) Route table
+     C) CloudTrail trail
+     D) AMI
+     >> CORRECT ANSWER: D) AMI
+     Explanation: An Amazon Machine Image contains the information required to launch instances, including an OS image and configured software or settings.
+
+Q018. A web application has unpredictable traffic. It should automatically add or remove EC2 instances based on demand. Which service provides this capability?
+     A) S3 Lifecycle
+     B) Auto Scaling group
+     C) AWS Artifact
+     D) IAM Access Analyzer
+     >> CORRECT ANSWER: B) Auto Scaling group
+     Explanation: EC2 Auto Scaling can maintain desired capacity and scale instances according to policies, schedules or health events.
+
+Q019. An EC2 instance is running but users cannot connect to its web application on TCP port 443. The operating system firewall allows it. Which AWS-level control should be checked first?
+     A) Security group inbound rules
+     B) S3 lifecycle rules
+     C) CloudFront cache policy
+     D) IAM password policy
+     >> CORRECT ANSWER: A) Security group inbound rules
+     Explanation: Security groups act as stateful virtual firewalls for associated resources. Confirm that inbound TCP 443 is allowed from the intended source. Also check network ACLs, routes and application listening configuration if needed.
+
+Q020. A company needs a managed service to run code in response to events without managing EC2 servers. Which service fits?
+     A) Amazon EBS
+     B) AWS Direct Connect
+     C) AWS Lambda
+     D) Amazon VPC
+     >> CORRECT ANSWER: C) AWS Lambda
+     Explanation: Lambda runs functions in response to events and manages the underlying compute infrastructure. The team still needs to consider runtime limits, permissions, concurrency and event handling.
+
+SECTION 4 – S3, DATABASES & DATA SERVICES
+--------------------------------------------------------------------------------
+Q021. A company wants to store user-uploaded photos durably and retrieve them over HTTP through an application. Which service is most suitable?
+     A) Amazon S3
+     B) Amazon EBS
+     C) Amazon ECS
+     D) AWS CloudTrail
+     >> CORRECT ANSWER: A) Amazon S3
+     Explanation: S3 is object storage designed for scalable storage of files and unstructured data. Access should be controlled using IAM, bucket policies and suitable encryption settings.
+
+Q022. An S3 bucket should keep old versions of an object when a user uploads a replacement. Which feature should be enabled?
+     A) Static website hosting only
+     B) Transfer Acceleration only
+     C) Delete markers disabled
+     D) Versioning
+     >> CORRECT ANSWER: D) Versioning
+     Explanation: S3 Versioning stores multiple versions of an object. It can help recover from accidental overwrites and deletions, but lifecycle and cost management are still important.
+
+Q023. A company needs to move objects that are rarely accessed to a lower-cost storage class after 90 days. What should it configure?
+     A) IAM trust policy
+     B) Security group rule
+     C) S3 Lifecycle rule
+     D) EC2 placement group
+     >> CORRECT ANSWER: C) S3 Lifecycle rule
+     Explanation: S3 Lifecycle rules can transition objects between storage classes or expire them based on age and other filters. Select a class based on access frequency and retrieval requirements.
+
+Q024. A web application needs a relational database with automated backups and managed patching. Which service should be considered?
+     A) Amazon S3
+     B) Amazon SNS
+     C) AWS CloudFormation
+     D) Amazon RDS
+     >> CORRECT ANSWER: D) Amazon RDS
+     Explanation: RDS is a managed relational database service. It supports engines such as MySQL and PostgreSQL and provides managed operational features.
+
+Q025. A database must automatically fail over to a standby in another Availability Zone. Which RDS deployment option is designed for high availability?
+     A) Single-AZ with public access
+     B) Multi-AZ deployment
+     C) S3 static website hosting
+     D) EC2 instance store
+     >> CORRECT ANSWER: B) Multi-AZ deployment
+     Explanation: RDS Multi-AZ maintains a standby in another AZ for failover. It is primarily an availability feature, not a read-scaling solution.
+
+Q026. A reporting workload needs additional read capacity without sending more queries to the primary RDS database. What can help?
+     A) Use a security group as a cache
+     B) Disable indexes
+     C) Read replica
+     D) Delete the primary database
+     >> CORRECT ANSWER: C) Read replica
+     Explanation: Read replicas can serve read-only workloads and reduce read pressure on the primary. Replication lag and engine-specific behaviour should be considered.
+
+Q027. A team wants to query structured data using SQL but does not want to manage database servers. Which option is a serverless data warehouse service?
+     A) Amazon Redshift Serverless
+     B) Amazon Route 53
+     C) Amazon EBS
+     D) AWS IAM
+     >> CORRECT ANSWER: A) Amazon Redshift Serverless
+     Explanation: Redshift Serverless provides data warehouse capabilities without requiring users to manage provisioned warehouse clusters directly.
+
+SECTION 5 – VPC, NETWORKING & LOAD BALANCING
+--------------------------------------------------------------------------------
+Q028. An EC2 instance in a private subnet needs outbound internet access for software updates, but it must not accept unsolicited inbound internet connections. What is commonly used?
+     A) S3 bucket policy
+     B) Internet Gateway attached directly to the private instance
+     C) NAT Gateway in a public subnet
+     D) Public IP on every private instance
+     >> CORRECT ANSWER: C) NAT Gateway in a public subnet
+     Explanation: A NAT Gateway allows instances in private subnets to initiate outbound IPv4 connections to the internet while preventing unsolicited inbound connections initiated from the internet.
+
+Q029. What is the main purpose of an Internet Gateway in a VPC?
+     A) Encrypt EBS volumes
+     B) Replace IAM policies
+     C) Store application logs
+     D) Provide a target for internet-routable traffic between a VPC and the internet
+     >> CORRECT ANSWER: D) Provide a target for internet-routable traffic between a VPC and the internet
+     Explanation: An Internet Gateway enables internet connectivity for resources with appropriate public addressing and route-table configuration. It does not by itself make every subnet public.
+
+Q030. A subnet is called public when its route table has a route to which target for internet-bound traffic?
+     A) RDS read replica
+     B) Internet Gateway
+     C) EFS mount target
+     D) CloudTrail
+     >> CORRECT ANSWER: B) Internet Gateway
+     Explanation: A public subnet typically has a default route to an Internet Gateway. Instances also need suitable public addressing and security rules to communicate directly with the internet.
+
+Q031. Which statement correctly compares Security Groups and Network ACLs?
+     A) Security Groups apply only to S3 buckets
+     B) Both are stateless
+     C) Network ACLs support only outbound rules
+     D) Security Groups are stateful; Network ACLs are stateless
+     >> CORRECT ANSWER: D) Security Groups are stateful; Network ACLs are stateless
+     Explanation: Security Groups track connections and automatically allow response traffic. Network ACLs are stateless, so inbound and outbound rules must be considered separately.
+
+Q032. An application has multiple web servers and needs HTTP requests distributed across them. Which AWS service should be used?
+     A) Elastic Load Balancing
+     B) AWS Secrets Manager
+     C) AWS Config
+     D) Amazon EBS
+     >> CORRECT ANSWER: A) Elastic Load Balancing
+     Explanation: Elastic Load Balancing distributes incoming traffic across registered targets. Health checks help avoid routing requests to unhealthy targets.
+
+Q033. A company needs to route users to different application versions based on URL paths such as /api and /images. Which load balancer is most appropriate?
+     A) NAT Gateway
+     B) Network ACL
+     C) EBS
+     D) Application Load Balancer
+     >> CORRECT ANSWER: D) Application Load Balancer
+     Explanation: An Application Load Balancer works at the application layer and supports host-based and path-based routing for HTTP/HTTPS traffic.
+
+Q034. A service requires very high-performance TCP/UDP traffic handling with low latency. Which load balancer is designed for Layer 4 traffic?
+     A) Network Load Balancer
+     B) Route 53 Resolver
+     C) CloudFront
+     D) Application Load Balancer
+     >> CORRECT ANSWER: A) Network Load Balancer
+     Explanation: Network Load Balancer operates at Layer 4 and is designed for high-throughput, low-latency TCP, UDP and TLS use cases.
+
+Q035. An EC2 instance in a private subnet cannot reach an S3 bucket, and the organisation wants traffic to stay on the AWS network rather than traverse the public internet. What should be configured?
+     A) Internet-facing ALB
+     B) CloudTrail event selector
+     C) Public IP for every instance
+     D) S3 Gateway VPC endpoint
+     >> CORRECT ANSWER: D) S3 Gateway VPC endpoint
+     Explanation: An S3 Gateway endpoint provides private connectivity from a VPC to S3 through route tables. Endpoint policies and bucket policies can further restrict access.
+
+SECTION 6 – MONITORING, LOGGING & OPERATIONS
+--------------------------------------------------------------------------------
+Q036. CPU utilisation of an EC2 instance stays above 80%. The operations team wants an alert when this happens. Which combination is suitable?
+     A) CloudTrail only
+     B) CloudWatch metric, alarm and notification action
+     C) S3 Versioning
+     D) IAM user group
+     >> CORRECT ANSWER: B) CloudWatch metric, alarm and notification action
+     Explanation: CloudWatch collects metrics and evaluates alarms against thresholds. An alarm can trigger actions such as sending a notification through SNS.
+
+Q037. The security team needs to identify who changed an EC2 security group rule and when. Which service should they examine?
+     A) AWS Batch
+     B) CloudFront
+     C) CloudTrail
+     D) EFS
+     >> CORRECT ANSWER: C) CloudTrail
+     Explanation: CloudTrail records API activity, including management events such as security group changes. The event details can identify the principal, action and time.
+
+Q038. An application writes error messages to local log files. The team wants centralised log collection and querying. Which service is suitable?
+     A) IAM Identity Center
+     B) CloudWatch Logs
+     C) EBS snapshots only
+     D) Route 53
+     >> CORRECT ANSWER: B) CloudWatch Logs
+     Explanation: CloudWatch Logs centralises log data and supports retention, metric filters and querying with Logs Insights. An agent or supported integration may be needed to send instance logs.
+
+Q039. A team wants to track resource configuration changes and evaluate resources against configuration rules. Which service is suitable?
+     A) AWS Config
+     B) AWS Glue
+     C) Amazon SNS
+     D) Amazon ECR
+     >> CORRECT ANSWER: A) AWS Config
+     Explanation: AWS Config records supported resource configurations and changes, and can evaluate compliance against rules.
+
+Q040. A company wants to receive notifications when an alarm changes state. Which service is commonly used as the notification target?
+     A) AWS KMS key store only
+     B) Amazon SNS
+     C) Amazon VPC
+     D) Amazon EBS
+     >> CORRECT ANSWER: B) Amazon SNS
+     Explanation: SNS is a pub/sub messaging service. CloudWatch alarms can publish notifications to an SNS topic, which can fan out to subscribers.
+
+SECTION 7 – DEVOPS PRINCIPLES, GIT & SOURCE CONTROL
+--------------------------------------------------------------------------------
+Q041. A developer wants to save a set of changes to the local Git repository with a meaningful message. Which command is correct?
+     A) git status -m "message"
+     B) git push -m "message"
+     C) git commit -m "message"
+     D) git clone -m "message"
+     >> CORRECT ANSWER: C) git commit -m "message"
+     Explanation: git commit creates a commit from staged changes in the local repository. Changes must normally be added to the staging area first using git add.
+
+Q042. A developer has modified files but wants to see which files are modified, staged or untracked. Which command should be used?
+     A) git status
+     B) git init
+     C) git tag
+     D) git merge
+     >> CORRECT ANSWER: A) git status
+     Explanation: git status reports the working-tree and staging-area state, helping the developer understand what will be included in the next commit.
+
+Q043. A developer wants to download an existing remote repository for the first time. Which command is appropriate?
+     A) git reset
+     B) git clone
+     C) git stash
+     D) git commit
+     >> CORRECT ANSWER: B) git clone
+     Explanation: git clone creates a local copy of a remote repository, including its history and configured remote reference.
+
+Q044. Two developers changed the same lines in a file on separate branches. A merge produces a conflict. What is the correct next step?
+     A) Remove Git from the computer
+     B) Force-push without reviewing
+     C) Review the conflict markers, decide the intended content, then stage and commit the resolution
+     D) Delete the repository immediately
+     >> CORRECT ANSWER: C) Review the conflict markers, decide the intended content, then stage and commit the resolution
+     Explanation: A merge conflict requires a human or tool-assisted decision about the final content. After resolving the file, stage it and complete the merge.
+
+Q045. A developer wants to temporarily save uncommitted tracked-file changes and return to a clean working tree. Which command is designed for this?
+     A) git stash
+     B) git log
+     C) git clone
+     D) git remote
+     >> CORRECT ANSWER: A) git stash
+     Explanation: git stash stores uncommitted changes temporarily so the developer can switch tasks. Untracked files require suitable options such as -u if they should also be stashed.
+
+Q046. What is the main purpose of a pull request or merge request?
+     A) Automatically delete the source repository
+     B) Encrypt the Git history
+     C) Propose changes for review and integration into another branch
+     D) Replace all automated tests
+     >> CORRECT ANSWER: C) Propose changes for review and integration into another branch
+     Explanation: A pull/merge request provides a review workflow for discussing, validating and merging proposed changes. Teams often run automated checks before approval.
+
+SECTION 8 – CI/CD & BUILD/RELEASE PIPELINES
+--------------------------------------------------------------------------------
+Q047. A team wants every code push to trigger compilation and automated tests. Which CI practice does this represent?
+     A) Infrastructure decommissioning
+     B) Continuous Integration
+     C) Database replication
+     D) Manual disaster recovery
+     >> CORRECT ANSWER: B) Continuous Integration
+     Explanation: Continuous Integration frequently integrates code changes and validates them with automated builds and tests, helping detect defects early.
+
+Q048. In a CI/CD pipeline, which stage should normally verify that the application behaves as expected before production deployment?
+     A) DNS registration only
+     B) Manual file renaming
+     C) Deleting build artefacts
+     D) Automated testing
+     >> CORRECT ANSWER: D) Automated testing
+     Explanation: Automated unit, integration and other relevant tests provide quality gates before release. The test types depend on the application and risk.
+
+Q049. A pipeline builds an application once and promotes the same tested package through test, staging and production. What is the main benefit?
+     A) Each environment receives a different untested build
+     B) The exact tested artefact is promoted, improving consistency
+     C) Monitoring becomes unnecessary
+     D) Source control is no longer needed
+     >> CORRECT ANSWER: B) The exact tested artefact is promoted, improving consistency
+     Explanation: Building once and promoting the same immutable artefact reduces differences between environments and improves release traceability.
+
+Q050. A production deployment introduces a serious issue. The previous application version is known to work. What is the immediate release-management action?
+     A) Roll back to the known-good version, following the deployment procedure
+     B) Delete all monitoring data
+     C) Continue deployment without investigation
+     D) Disable health checks
+     >> CORRECT ANSWER: A) Roll back to the known-good version, following the deployment procedure
+     Explanation: Rollback restores the previous known-good release when the deployment strategy supports it. Teams should then investigate the failure and verify data compatibility.
+
+Q051. A team wants a deployment strategy that gradually shifts user traffic from the old version to the new version and can quickly shift it back. Which strategy is this?
+     A) Manual backup
+     B) Blue-green storage
+     C) Big-bang deployment only
+     D) Canary deployment
+     >> CORRECT ANSWER: D) Canary deployment
+     Explanation: Canary deployment sends a small portion of traffic to the new version first. Metrics and health checks are evaluated before increasing traffic.
+
+Q052. In a blue-green deployment, what do the blue and green environments represent?
+     A) Two S3 storage classes
+     B) Two Git commit messages
+     C) Two separate production-capable environments, with traffic switched between versions
+     D) Two IAM users
+     >> CORRECT ANSWER: C) Two separate production-capable environments, with traffic switched between versions
+     Explanation: Blue-green deployment maintains two environments. The new version is deployed to the inactive environment, validated, and then traffic is switched.
+
+SECTION 9 – LINUX & SHELL OPERATIONS
+--------------------------------------------------------------------------------
+Q053. A Linux administrator wants to display the current working directory. Which command should be used?
+     A) pwd
+     B) touch
+     C) ls
+     D) mkdir
+     >> CORRECT ANSWER: A) pwd
+     Explanation: pwd prints the absolute path of the current working directory. ls lists directory contents.
+
+Q054. A user needs to view files, including hidden files, in a Linux directory. Which command is suitable?
+     A) cd -f
+     B) pwd -r
+     C) ls -la
+     D) chmod -l
+     >> CORRECT ANSWER: C) ls -la
+     Explanation: ls -la lists entries in long format and includes hidden files, whose names begin with a dot.
+
+Q055. A script file named deploy.sh must be made executable by its owner. Which command grants the execute permission to the owner?
+     A) chmod u+x deploy.sh
+     B) chown u+x deploy.sh
+     C) chmod u-r deploy.sh
+     D) pwd deploy.sh
+     >> CORRECT ANSWER: A) chmod u+x deploy.sh
+     Explanation: chmod changes permissions. u+x adds execute permission for the file owner. chown changes ownership, not permission bits.
+
+Q056. A service is consuming high CPU. Which command helps identify processes and their CPU usage interactively?
+     A) cat
+     B) whoami
+     C) mkdir
+     D) top
+     >> CORRECT ANSWER: D) top
+     Explanation: top provides a live process and resource-usage view. Other tools such as ps, htop and pidstat can also help diagnose processes.
+
+Q057. An administrator wants to search for the word "ERROR" in application.log. Which command is suitable?
+     A) chmod "ERROR" application.log
+     B) grep "ERROR" application.log
+     C) mkdir "ERROR" application.log
+     D) pwd "ERROR"
+     >> CORRECT ANSWER: B) grep "ERROR" application.log
+     Explanation: grep searches text for matching patterns and prints matching lines. Options can control case sensitivity, line numbers and recursive searches.
+
+Q058. A Linux server is running out of disk space. Which command gives a human-readable summary of mounted filesystem usage?
+     A) uptime
+     B) uname -r
+     C) free -m
+     D) df -h
+     >> CORRECT ANSWER: D) df -h
+     Explanation: df -h reports filesystem space usage in human-readable units. du can be used to identify which directories consume space.
+
+SECTION 10 – DOCKER & CONTAINERIZATION
+--------------------------------------------------------------------------------
+Q059. A developer wants to package an application and its dependencies into a reusable image. Which Docker concept is used?
+     A) Container log
+     B) Docker image
+     C) Docker network only
+     D) Docker volume
+     >> CORRECT ANSWER: B) Docker image
+     Explanation: An image is a read-only template used to create containers. It includes application files, dependencies and configuration instructions.
+
+Q060. What is the relationship between a Docker image and a container?
+     A) An image is a template; a container is a running or stopped instance created from it
+     B) An image is a network firewall
+     C) They are unrelated technologies
+     D) A container is always used to build a physical server
+     >> CORRECT ANSWER: A) An image is a template; a container is a running or stopped instance created from it
+     Explanation: Docker creates containers from images. Multiple containers can be created from the same image with different runtime settings.
+
+Q061. A container is removed, but application data must remain available after the container is recreated. What should be used?
+     A) Container writable layer only
+     B) Docker volume
+     C) Container ID
+     D) Docker image tag only
+     >> CORRECT ANSWER: B) Docker volume
+     Explanation: Volumes persist data outside a container's writable layer and can be mounted into replacement containers. This is useful for stateful data.
+
+Q062. A Dockerfile contains several instructions. Which instruction normally defines the command executed when a container starts, unless overridden?
+     A) CMD
+     B) COPY
+     C) WORKDIR
+     D) FROM
+     >> CORRECT ANSWER: A) CMD
+     Explanation: CMD provides the default command or arguments for a container. ENTRYPOINT defines the main executable, and CMD is often used to supply its default arguments.
+
+Q063. A developer changes application source code but wants Docker to rebuild only the affected image layers where possible. What feature supports this?
+     A) Docker prune only
+     B) Container restart policy
+     C) Docker build cache
+     D) Hostname resolution
+     >> CORRECT ANSWER: C) Docker build cache
+     Explanation: Docker can reuse unchanged build layers from cache. Dockerfile instruction ordering and copying dependency files separately can improve cache efficiency.
+
+Q064. A company needs a private place to store and manage Docker images for deployment. Which AWS service is suitable?
+     A) Amazon Route 53
+     B) AWS CloudTrail
+     C) Amazon EFS
+     D) Amazon ECR
+     >> CORRECT ANSWER: D) Amazon ECR
+     Explanation: Elastic Container Registry is a managed container image registry. It integrates with services such as ECS and EKS.
+
+SECTION 11 – KUBERNETES & CONTAINER ORCHESTRATION
+--------------------------------------------------------------------------------
+Q065. In Kubernetes, which object is the smallest deployable unit and commonly contains one or more containers?
+     A) IngressClass
+     B) Pod
+     C) Node pool
+     D) ClusterRole
+     >> CORRECT ANSWER: B) Pod
+     Explanation: A Pod is the smallest deployable unit in Kubernetes. Containers in the same Pod share network namespace and can share mounted storage.
+
+Q066. A Pod crashes and needs to be recreated while maintaining the desired number of replicas. Which Kubernetes object is commonly used?
+     A) Deployment
+     B) Secret only
+     C) Namespace
+     D) ConfigMap only
+     >> CORRECT ANSWER: A) Deployment
+     Explanation: A Deployment manages ReplicaSets and maintains the desired number of Pods. It also supports declarative updates and rollbacks.
+
+Q067. Pods are replaced and receive new IP addresses. Other applications need a stable endpoint to reach them. What should be used?
+     A) Pod name only
+     B) Container image
+     C) Node log
+     D) Kubernetes Service
+     >> CORRECT ANSWER: D) Kubernetes Service
+     Explanation: A Service provides a stable virtual IP/DNS name and load-balances traffic to matching Pods. It decouples clients from individual Pod IP changes.
+
+Q068. An application needs database credentials injected into Pods without placing them directly in the container image. Which Kubernetes resource is intended for sensitive values?
+     A) ConfigMap
+     B) Secret
+     C) Namespace annotation
+     D) Deployment label
+     >> CORRECT ANSWER: B) Secret
+     Explanation: Kubernetes Secrets are intended for sensitive data such as passwords and tokens. Access should be restricted with RBAC, and encryption at rest should be configured where required.
+
+Q069. A team wants to store non-sensitive application settings such as a log level or feature flag. Which Kubernetes resource is suitable?
+     A) ConfigMap
+     B) Secret only
+     C) Ingress
+     D) PersistentVolumeClaim
+     >> CORRECT ANSWER: A) ConfigMap
+     Explanation: ConfigMaps store non-confidential configuration separately from container images. Pods can consume them as environment variables or mounted files.
+
+Q070. A Pod cannot be scheduled because the cluster has insufficient available CPU and memory. What should the administrator investigate?
+     A) Git commit message
+     B) S3 bucket versioning
+     C) Pod resource requests, node capacity and scheduling constraints
+     D) DNS TTL only
+     >> CORRECT ANSWER: C) Pod resource requests, node capacity and scheduling constraints
+     Explanation: Kubernetes scheduling considers resource requests and node capacity, along with constraints such as taints, tolerations and affinity. Increasing limits alone does not create additional node capacity.
+
+Q071. A container is running but the application inside it is not ready to receive traffic. Which probe helps Kubernetes decide whether the Pod should receive traffic?
+     A) Startup command history
+     B) Readiness probe
+     C) Liveness probe only
+     D) Image pull policy
+     >> CORRECT ANSWER: B) Readiness probe
+     Explanation: A readiness probe determines whether a container is ready to serve traffic. A liveness probe determines whether it should be restarted when unhealthy.
+
+Q072. A Kubernetes container repeatedly starts and crashes. Which command is useful for inspecting its recent logs?
+     A) kubectl label service
+     B) kubectl create namespace
+     C) kubectl get nodes only
+     D) kubectl logs
+     >> CORRECT ANSWER: D) kubectl logs
+     Explanation: kubectl logs displays container output. For a previously crashed container, kubectl logs --previous can show the prior instance's logs.
+
+SECTION 12 – TERRAFORM & INFRASTRUCTURE AS CODE
+--------------------------------------------------------------------------------
+Q073. A team wants to define AWS infrastructure in version-controlled configuration files and recreate it consistently. Which approach is this?
+     A) Manual console-only configuration
+     B) Manual server patching
+     C) Infrastructure as Code
+     D) Spreadsheet-only monitoring
+     >> CORRECT ANSWER: C) Infrastructure as Code
+     Explanation: Infrastructure as Code defines infrastructure declaratively or programmatically. It improves repeatability, reviewability and change tracking.
+
+Q074. In Terraform, which command previews the changes Terraform intends to make without applying them?
+     A) terraform destroy
+     B) terraform plan
+     C) terraform output
+     D) terraform apply
+     >> CORRECT ANSWER: B) terraform plan
+     Explanation: terraform plan compares the configuration with the known state and provider information to propose changes. Review the plan before applying it.
+
+Q075. What is the purpose of Terraform state?
+     A) Replace application source code
+     B) Automatically encrypt every S3 object
+     C) Track the relationship between Terraform configuration and managed real resources
+     D) Store Linux user passwords
+     >> CORRECT ANSWER: C) Track the relationship between Terraform configuration and managed real resources
+     Explanation: Terraform state maps configuration resources to real infrastructure and stores attributes needed for planning. Protect state because it may contain sensitive information.
+
+Q076. Several engineers are working on the same Terraform project. Why is a remote backend with state locking useful?
+     A) It removes the need for code review
+     B) It makes every resource public
+     C) It disables Terraform plans
+     D) It supports shared state storage and helps prevent concurrent state modifications
+     >> CORRECT ANSWER: D) It supports shared state storage and helps prevent concurrent state modifications
+     Explanation: A suitable remote backend centralises state, while locking prevents multiple operations from modifying the same state simultaneously. Backend capabilities vary.
+
+Q077. A Terraform configuration needs to create several similar instances based on a known collection. Which meta-argument is designed for this?
+     A) provider alias only
+     B) for_each
+     C) depends_on only
+     D) lifecycle only
+     >> CORRECT ANSWER: B) for_each
+     Explanation: for_each creates one resource instance for each element in a map or set. count is another option when instances are best represented by a numeric index.
+
+Q078. A Terraform resource must be created only after another resource is ready, but Terraform cannot infer the dependency from an argument reference. What can express the dependency?
+     A) terraform fmt
+     B) variable
+     C) depends_on
+     D) output
+     >> CORRECT ANSWER: C) depends_on
+     Explanation: depends_on declares an explicit dependency when an implicit reference is not available. Use it carefully because unnecessary dependencies can reduce parallelism.
+
+SECTION 13 – RELEASE RELIABILITY, TROUBLESHOOTING & SCENARIOS
+--------------------------------------------------------------------------------
+Q079. After deployment, users report HTTP 502 errors from the load balancer. Which investigation is the most appropriate first step?
+     A) Increase S3 storage
+     B) Delete the VPC immediately
+     C) Disable all security controls
+     D) Check target health, application logs, listener/target-group configuration and connectivity
+     >> CORRECT ANSWER: D) Check target health, application logs, listener/target-group configuration and connectivity
+     Explanation: A 502 can be caused by unhealthy targets, application responses, protocol mismatch or connectivity issues. Use load-balancer health checks and application logs to narrow the cause.
+
+Q080. An application is slow, but EC2 CPU utilisation is low. What should the engineer do next?
+     A) Increase CPU size without collecting evidence
+     B) Disable monitoring
+     C) Investigate latency across database queries, network calls, memory, I/O and application traces
+     D) Assume the CPU metric is wrong and replace the server
+     >> CORRECT ANSWER: C) Investigate latency across database queries, network calls, memory, I/O and application traces
+     Explanation: Low CPU does not prove the application is healthy. Bottlenecks may involve database locks, slow external APIs, memory pressure, disk I/O, network latency or inefficient code.
+
+Q081. A deployment pipeline succeeds, but the application cannot connect to its database in a private subnet. Which set of checks is most relevant?
+     A) Docker image description only
+     B) Git commit author colour
+     C) S3 lifecycle expiration
+     D) DNS/endpoint, security group rules, network ACLs, routes and database availability
+     >> CORRECT ANSWER: D) DNS/endpoint, security group rules, network ACLs, routes and database availability
+     Explanation: Database connectivity depends on correct endpoint resolution, network paths and permitted traffic. Check the database inbound security group rule, source security group, subnet routing and NACL rules.
+
+Q082. A service receives bursts of requests. It should process them asynchronously so the web application does not wait for the worker to finish. Which AWS design is suitable?
+     A) Store requests only in EC2 memory
+     B) Send every request directly to a human operator
+     C) Put messages in SQS and let worker processes consume them
+     D) Make the database publicly accessible
+     >> CORRECT ANSWER: C) Put messages in SQS and let worker processes consume them
+     Explanation: SQS decouples producers from consumers. The web application can enqueue work quickly while workers process messages independently, with retries and dead-letter queues configured as needed.
+
+Q083. A notification must be delivered to several independent subscribers when an event occurs. Which service pattern is suitable?
+     A) Publish to an SNS topic and subscribe multiple endpoints
+     B) Use an EBS snapshot as a message broker
+     C) Create a new IAM user for every event
+     D) Store the event in one EC2 local file only
+     >> CORRECT ANSWER: A) Publish to an SNS topic and subscribe multiple endpoints
+     Explanation: SNS supports pub/sub fan-out to multiple subscribers. SQS queues can be subscribed to an SNS topic to provide durable, independently processed work queues.
+
+Q084. A production application needs passwords and API tokens. The team wants centralised storage, controlled access and rotation support. Which service should be considered?
+     A) AWS Budgets
+     B) Amazon EBS
+     C) Amazon CloudFront
+     D) AWS Secrets Manager
+     >> CORRECT ANSWER: D) AWS Secrets Manager
+     Explanation: Secrets Manager stores, retrieves and can rotate supported secrets. Applications should retrieve secrets securely at runtime and use IAM permissions with least privilege.
+
+Q085. A team wants to protect a web application against common web exploits such as SQL injection and cross-site scripting patterns. Which AWS service can provide managed web request filtering?
+     A) Amazon EFS
+     B) Amazon Inspector only
+     C) AWS WAF
+     D) AWS Backup
+     >> CORRECT ANSWER: C) AWS WAF
+     Explanation: AWS WAF lets teams define web ACLs and rules to inspect HTTP(S) requests. It can be associated with supported services such as CloudFront and Application Load Balancers.
+
+Q086. A company needs to encrypt data at rest using centrally managed keys and control key usage permissions. Which AWS service is most relevant?
+     A) AWS Key Management Service (KMS)
+     B) Amazon SQS
+     C) AWS CodeCommit
+     D) Amazon Route 53
+     >> CORRECT ANSWER: A) AWS Key Management Service (KMS)
+     Explanation: KMS manages cryptographic keys and integrates with many AWS services. Key policies and IAM policies control who can use keys for cryptographic operations.
+
+Q087. A team wants to deploy AWS resources using a repeatable template written in YAML or JSON. Which AWS service provides this capability?
+     A) AWS Trusted Advisor only
+     B) Amazon Inspector
+     C) Amazon CloudWatch
+     D) AWS CloudFormation
+     >> CORRECT ANSWER: D) AWS CloudFormation
+     Explanation: CloudFormation provisions and manages AWS resources from templates. It is an AWS-native Infrastructure as Code service.
+
+Q088. An application must run containers without the team managing the underlying EC2 worker nodes. Which option is a suitable AWS container compute choice?
+     A) AWS CloudTrail
+     B) AWS Fargate with ECS or EKS
+     C) Self-managed EC2 only
+     D) Amazon EBS only
+     >> CORRECT ANSWER: B) AWS Fargate with ECS or EKS
+     Explanation: Fargate is a serverless compute engine for containers used with ECS and EKS. The team still manages task/pod configuration, networking, IAM and application operations.
+
+Q089. A team wants to reduce the risk of deploying an untested change directly to production. Which practice is most effective?
+     A) Allow direct production edits by everyone
+     B) Skip code review to save time
+     C) Require automated tests and approval gates before production deployment
+     D) Disable source control
+     >> CORRECT ANSWER: C) Require automated tests and approval gates before production deployment
+     Explanation: Automated quality checks and controlled approvals reduce the chance of defective changes reaching production. The pipeline should also support traceability and rollback.
+
+Q090. A system has a single EC2 instance, a single-AZ database and manual deployments. Which change most directly improves overall resilience?
+     A) Increase the font size in the console
+     B) Use one shared administrator account
+     C) Remove application logs
+     D) Introduce multi-AZ design, automated health-based recovery and tested deployment/backup procedures
+     >> CORRECT ANSWER: D) Introduce multi-AZ design, automated health-based recovery and tested deployment/backup procedures
+     Explanation: Resilience requires addressing multiple failure points: compute, database, deployment and recovery. Backups, high availability, monitoring and tested recovery procedures work together.
+
+SECTION 14 – ADVANCED AWS & DEVOPS SCENARIOS
+--------------------------------------------------------------------------------
+Q091. An application stores session data on the local disk of each EC2 instance. Users experience unexpected logouts when requests are routed to another instance. What is the best architectural improvement?
+     A) Disable the load balancer
+     B) Store sessions in application source code
+     C) Store session state in a shared external service such as ElastiCache or a suitable database
+     D) Increase the local disk size on one instance
+     >> CORRECT ANSWER: C) Store session state in a shared external service such as ElastiCache or a suitable database
+     Explanation: Local instance sessions create coupling to a particular server. External shared session storage allows any healthy application instance to retrieve session data.
+
+Q092. A company needs to allow an application in one VPC to privately access resources in another VPC. The VPCs have non-overlapping CIDR ranges and are in supported connectivity scope. Which option can provide private connectivity?
+     A) CloudWatch alarm
+     B) VPC Peering
+     C) IAM password policy
+     D) Public S3 website
+     >> CORRECT ANSWER: B) VPC Peering
+     Explanation: VPC Peering connects two VPCs privately. Peering is not transitive, and route tables, security groups and non-overlapping CIDR ranges must be considered.
+
+Q093. A company has many VPCs and on-premises networks and wants a central network hub for connectivity. Which AWS service is designed for this?
+     A) S3 Object Lock
+     B) Amazon ECR
+     C) AWS Secrets Manager
+     D) AWS Transit Gateway
+     >> CORRECT ANSWER: D) AWS Transit Gateway
+     Explanation: Transit Gateway acts as a central hub to connect multiple VPCs and supported networks, simplifying large-scale network architecture.
+
+Q094. A developer needs to run a command on an EC2 instance without opening inbound SSH to the internet. Which option is a suitable AWS-managed approach?
+     A) Disable IAM
+     B) Put the private key in a public repository
+     C) AWS Systems Manager Session Manager
+     D) Publicly expose port 22 to 0.0.0.0/0
+     >> CORRECT ANSWER: C) AWS Systems Manager Session Manager
+     Explanation: Session Manager provides managed instance access without requiring inbound SSH ports or distributing SSH keys, when the instance and IAM are configured correctly.
+
+Q095. A workload is fault tolerant and can tolerate interruptions. It needs low-cost spare AWS compute capacity. Which EC2 purchasing option is designed for this?
+     A) Dedicated Hosts in every case
+     B) On-Demand only
+     C) Reserved Instances only
+     D) Spot Instances
+     >> CORRECT ANSWER: D) Spot Instances
+     Explanation: Spot Instances use spare EC2 capacity at a discount but can be interrupted. They suit flexible, fault-tolerant workloads with checkpointing or retry capability.
+
+Q096. An organisation wants to set a monthly cost threshold and receive an alert when actual or forecasted spend reaches it. Which service is appropriate?
+     A) AWS Budgets
+     B) Amazon EFS
+     C) AWS CodeDeploy
+     D) AWS WAF
+     >> CORRECT ANSWER: A) AWS Budgets
+     Explanation: AWS Budgets tracks costs or usage against defined thresholds and can send alerts. Cost Explorer is useful for analysing historical and forecasted costs.
+
+Q097. A container image works on a developer's laptop but fails in the production environment because a required environment variable is missing. What is the best improvement?
+     A) Hard-code production credentials into the image
+     B) Rebuild a different image manually on every server
+     C) Manage environment-specific configuration outside the image and validate required variables during deployment
+     D) Disable container health checks
+     >> CORRECT ANSWER: C) Manage environment-specific configuration outside the image and validate required variables during deployment
+     Explanation: The same image should be promoted across environments while configuration is supplied at deployment/runtime. Validate required configuration and keep secrets in a secure secret store.
+
+Q098. A Kubernetes application needs persistent storage that survives Pod replacement. Which Kubernetes resource does a workload commonly request?
+     A) Ingress
+     B) PersistentVolumeClaim
+     C) ConfigMap
+     D) ReplicaSet label
+     >> CORRECT ANSWER: B) PersistentVolumeClaim
+     Explanation: A PersistentVolumeClaim requests storage from the cluster. It can be bound to a PersistentVolume, with the actual storage provisioned statically or dynamically through a StorageClass.
+
+Q099. A Terraform apply fails halfway through creating infrastructure. What should the engineer do?
+     A) Inspect the error and current state, correct the cause, then run plan again before applying
+     B) Run destroy without checking impact
+     C) Manually edit the state file as the first response
+     D) Delete the state file immediately
+     >> CORRECT ANSWER: A) Inspect the error and current state, correct the cause, then run plan again before applying
+     Explanation: Terraform may have created some resources before the failure. Inspect state and real infrastructure, fix the underlying issue, review a fresh plan, and proceed carefully. State deletion can cause resource-management problems.
+
+Q100. A production incident occurs after a release. Which DevOps response best supports both recovery and long-term improvement?
+     A) Hide the incident from stakeholders
+     B) Restore service, communicate impact, preserve evidence, identify root causes and create tracked preventive actions
+     C) Make unreviewed changes directly on every server
+     D) Blame one developer and delete the logs
+     >> CORRECT ANSWER: B) Restore service, communicate impact, preserve evidence, identify root causes and create tracked preventive actions
+     Explanation: Effective incident response prioritises service restoration and communication, followed by evidence-based learning. Blameless reviews and tracked actions help prevent recurrence.

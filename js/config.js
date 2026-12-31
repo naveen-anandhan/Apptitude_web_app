@@ -14,6 +14,9 @@ export const APP_CONFIG = {
   // Test duration for Mechanical Engineering (40 questions)
   MECH_DURATION_MINUTES: 40,
 
+  // Test duration for Java Full Stack - AWS (100 questions)
+  AWS_DURATION_MINUTES: 40,
+
   // Admin authentication credentials
   ADMIN_USERNAME: "Admin",
   ADMIN_PASSWORD: "Admin",
